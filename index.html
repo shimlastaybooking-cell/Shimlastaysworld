@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shimla Stays | Rooms, Tours and Cabs in Shimla</title>
+<meta name="description" content="Rooms, tour packages and taxis in Shimla. WhatsApp us for availability and best rates.">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:#0c0e11;color:#fff;font-family:Manrope,sans-serif}
+h1,h2{font-family:Oswald,sans-serif;text-transform:uppercase;line-height:1.05}
+h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.5rem}
+.ph{background-size:cover;background-position:center}
+.gold{display:inline-block;background:#f0b23e;color:#14100a;font-weight:800;border-radius:999px;padding:.8rem 1.4rem}
+.glow{box-shadow:0 0 28px #f0b23e88}
+.tile{position:relative;overflow:hidden;border-radius:1rem}
+.cap{position:absolute;inset:auto 0 0;padding:2rem 1rem .8rem;background:linear-gradient(transparent,#000c);font-weight:600}
+.shade{background:linear-gradient(90deg,#000c,#0003 60%),linear-gradient(transparent 50%,#000c)}
+#cards::-webkit-scrollbar{display:none}
+:focus-visible{outline:3px solid #f0b23e;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header id="hero" class="relative h-[100svh] min-h-[620px] overflow-hidden" style="touch-action:pan-y">
+  <div id="bg" class="ph absolute inset-0"></div>
+  <div class="shade absolute inset-0 z-[2]"></div>
+  <a href="#" class="absolute z-10 top-5 left-5 md:left-12 font-extrabold text-lg">Shimla Stays</a>
+
+  <div id="copy" class="absolute z-10 left-5 right-5 md:left-12 md:right-auto md:max-w-lg top-[14%] md:top-[26%]">
+    <p id="tag" class="text-amber-300 font-semibold mb-2"></p>
+    <h1 id="title" class="font-bold text-5xl md:text-7xl"></h1>
+    <p id="sub" class="mt-4 mb-6 text-white/85 max-w-md"></p>
+    <a id="enquire" class="gold glow" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  </div>
+
+  <div class="absolute z-10 bottom-5 left-5 right-0 md:left-auto md:w-[52%]">
+    <div id="cards" class="flex gap-3 overflow-x-auto pr-5"></div>
+    <div class="flex items-center gap-3 mt-4 pr-5">
+      <button id="prev" aria-label="Previous slide" class="w-11 h-11 rounded-full border border-white/50">&#8249;</button>
+      <button id="next" aria-label="Next slide" class="w-11 h-11 rounded-full border border-white/50">&#8250;</button>
+      <div class="flex-1 h-[3px] bg-white/20"><div id="bar" class="h-full bg-amber-400 origin-left"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-5">
+  <section class="py-16">
+    <h2>Shimla highlights</h2>
+    <div id="gallery" class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[200px] grid-flow-dense gap-3"></div>
+  </section>
+
+  <section class="py-16">
+    <h2>Rooms on request</h2>
+    <p class="text-white/70 mb-6">Handpicked verified rooms available on request. Rates vary by season.</p>
+    <div id="rooms" class="grid md:grid-cols-3 gap-5"></div>
+  </section>
+
+  <section class="py-16">
+    <h2>Tour packages</h2>
+    <div id="tabs" class="flex flex-wrap gap-2 mb-5"></div>
+    <div id="tour" class="tile ph h-[420px]"></div>
+  </section>
+
+  <section class="py-16">
+    <h2>Taxi and cabs</h2>
+    <p class="text-white/70 mb-6">Pickup &amp; drop from Chandigarh / Kalka / Delhi. Local drivers, safe rides.</p>
+    <div id="cabs" class="grid md:grid-cols-3 gap-5"></div>
+  </section>
+</main>
+
+<footer class="bg-black px-5 pt-12 pb-28 text-center space-y-3 text-white/80">
+  <p class="text-white font-extrabold text-xl">Shimla Stays</p>
+  <p>Call <a class="text-amber-300" href="tel:+919805793737">+91 9805793737</a></p>
+  <p>WhatsApp <a class="text-amber-300" href="https://wa.me/917559772533">+91 7559772533</a></p>
+  <p>Instagram <a class="text-amber-300" href="https://instagram.com/shimlastays.world">@shimlastays.world</a></p>
+  <p>Shimla, Himachal Pradesh</p>
+</footer>
+
+<a id="float" aria-label="Chat on WhatsApp" target="_blank" rel="noopener" class="gold glow fixed z-50 right-4" style="bottom:calc(5rem + env(safe-area-inset-bottom));display:none">WhatsApp</a>
+
+<script>
+/* ========= APNI PHOTOS YAHAN BADLO =========
+   "images" folder mein isi naam se photo daalo.
+   Photo na mile to rang wala placeholder dikhega. */
+const IMG = [
+  /* 0-9: highlights */
+  ['images/mall-road.jpg','Mall Road'],
+  ['images/the-ridge.jpg','The Ridge and Christ Church'],
+  ['images/jakhoo.jpg','Jakhoo Temple'],
+  ['images/toy-train.jpg','Kalka–Shimla Toy Train'],
+  ['images/green-valley.jpg','Green Valley'],
+  ['images/snowfall.jpg','Shimla Snowfall'],
+  ['images/advance-study.jpg','Viceregal Lodge'],
+  ['images/shimla-night.jpg','Shimla by Night'],
+  ['images/sankat-mochan.jpg','Sankat Mochan Temple'],
+  ['images/sunset-view.jpg','Sunset Point'],
+  /* 10-12: rooms */
+  ['images/room-couple.jpg','Cozy Couple Rooms'],
+  ['images/room-mountain.jpg','Mountain View Rooms'],
+  ['images/room-family.jpg','Family Suites'],
+  /* 13-15: tours */
+  ['images/tour-local.jpg','Local Shimla Sightseeing'],
+  ['images/tour-kufri.jpg','Kufri, Naldehra & Mashobra'],
+  ['images/tour-manali.jpg','Manali & Extended Himachal Trips'],
+  /* 16-18: cabs */
+  ['images/cab-sedan.jpg','Sedan'],
+  ['images/cab-suv.jpg','Ertiga / Innova'],
+  ['images/cab-tempo.jpg','Tempo Traveller']
+];
+
+/* Hero slides: [photo number, tag, title, subtitle] */
+const SLIDES = [
+  [1,'The heart of town','The Ridge','Open skies, Christ Church and long evening walks.'],
+  [5,'Winter in the hills','Snow in Shimla','Wake up to white roofs and deodar forests.'],
+  [11,'Stays','Mountain View Rooms','Ask us what is open for your dates.'],
+  [3,'A slow arrival','Toy Train Journey','Ride up from Kalka through tunnels and pine.'],
+  [15,'Road trips','Manali and Beyond','Plan a longer Himachal trip with a local driver.']
+];
+
+const $ = id => document.getElementById(id);
+const wa = text => 'https://wa.me/917559772533?text=' + encodeURIComponent(text);
+const ask = t => wa(`Hi, I saw ${t} on shimlastays.world and want details & best rates.`);
+const tones = ['#31586b,#14242c','#6b4a2b,#1f150d','#3d5c43,#101d14','#4b4670,#17152a'];
+const bg = i => `background-image:url('${IMG[i][0]}'),linear-gradient(140deg,${tones[i%4]})`;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const btn = (href,label) => `<a class="gold mt-3 text-sm" target="_blank" rel="noopener" href="${href}">${label}</a>`;
+
+$('gallery').innerHTML = IMG.slice(0,10).map((p,i) =>
+  `<figure class="tile ph ${i===0||i===5?'col-span-2 row-span-2':''}" style="${bg(i)}"><figcaption class="cap">${p[1]}</figcaption></figure>`).join('');
+
+$('rooms').innerHTML = [10,11,12].map(i =>
+  `<article><div class="tile ph h-64" style="${bg(i)}"></div><h3 class="text-xl font-extrabold mt-3">${IMG[i][1]}</h3>${btn(ask(IMG[i][1]),'Check Availability')}</article>`).join('');
+
+$('cabs').innerHTML = [16,17,18].map(i =>
+  `<article class="bg-white/5 rounded-2xl p-3"><div class="tile ph h-44" style="${bg(i)}"></div><h3 class="text-xl font-extrabold mt-3">${IMG[i][1]}</h3>
+  <a class="gold mt-3 text-sm" href="tel:+919805793737">Book a Cab (Call)</a> <a class="mt-3 inline-block ml-2 text-amber-300 font-semibold" target="_blank" rel="noopener" href="${wa(`Hi, I want to book a ${IMG[i][1]} cab. Please share details & best rates.`)}">WhatsApp</a></article>`).join('');
+
+function showTour(i){
+  $('tour').style.cssText = bg(i);
+  $('tour').innerHTML = `<div class="cap"><h3 class="text-2xl font-extrabold">${IMG[i][1]}</h3>${btn(ask(IMG[i][1]),'Get Itinerary on WhatsApp')}</div>`;
+  [...$('tabs').children].forEach(b => {
+    const on = +b.dataset.i === i;
+    b.className = 'px-4 py-2 rounded-full border text-sm font-semibold ' + (on?'bg-amber-400 text-black border-amber-400':'border-white/30');
+    b.setAttribute('aria-pressed',on);
+  });
+}
+$('tabs').innerHTML = [13,14,15].map(i => `<button data-i="${i}">${IMG[i][1]}</button>`).join('');
+$('tabs').onclick = e => e.target.dataset.i && showTour(+e.target.dataset.i);
+showTour(13);
+
+/* Expanding card slider */
+let cur = 0, busy = false, timer;
+const N = SLIDES.length;
+
+function paint(){
+  const [p,tag,title,sub] = SLIDES[cur];
+  $('bg').style.cssText = bg(p);
+  $('tag').textContent = tag; $('title').textContent = title; $('sub').textContent = sub;
+  $('enquire').href = $('float').href = ask(title);
+  $('cards').innerHTML = Array.from({length:N-1},(_,k) => {
+    const i = (cur+k+1)%N;
+    return `<button data-i="${i}" class="tile ph shrink-0 w-28 h-40 md:w-40 md:h-56 text-left" style="${bg(SLIDES[i][0])}"><span class="cap block text-xs md:text-sm">${SLIDES[i][2]}</span></button>`;
+  }).join('');
+  $('cards').scrollLeft = 0;
+}
+
+function play(){
+  if(timer) timer.kill();
+  if(calm) return;
+  timer = gsap.fromTo($('bar'),{scaleX:0},{scaleX:1,duration:6,ease:'none',onComplete:()=>go(cur+1)});
+}
+
+function go(n){
+  n = (n+N)%N;
+  if(busy || n===cur) return;
+  if(calm){ cur = n; paint(); return; }
+  busy = true; timer && timer.kill();
+  const card = $('cards').querySelector(`[data-i="${n}"]`);
+  const h = $('hero').getBoundingClientRect();
+  const r = card.getBoundingClientRect();
+  const grow = document.createElement('div');
+  grow.className = 'ph absolute z-[1]';
+  grow.style.cssText = bg(SLIDES[n][0]);
+  $('hero').appendChild(grow);
+  gsap.to($('copy'),{opacity:0,y:-20,duration:.3});
+  gsap.fromTo(grow,
+    {left:r.left-h.left,top:r.top-h.top,width:r.width,height:r.height,borderRadius:16},
+    {left:0,top:0,width:h.width,height:h.height,borderRadius:0,duration:1,ease:'power3.inOut',onComplete:()=>{
+      cur = n; paint(); grow.remove(); busy = false;
+      gsap.fromTo($('copy'),{opacity:0,y:30},{opacity:1,y:0,duration:.6});
+      play();
+    }});
+}
+
+$('next').onclick = () => go(cur+1);
+$('prev').onclick = () => go(cur-1);
+$('cards').onclick = e => { const c = e.target.closest('[data-i]'); if(c) go(+c.dataset.i); };
+
+/* Swipe (card row apne aap scroll hoti hai) */
+let x = 0, y = 0;
+$('hero').addEventListener('touchstart',e => { x = e.touches[0].clientX; y = e.touches[0].clientY; },{passive:true});
+$('hero').addEventListener('touchend',e => {
+  if(e.target.closest('#cards')) return;
+  const dx = e.changedTouches[0].clientX-x, dy = e.changedTouches[0].clientY-y;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1));
+});
+
+/* Floating button hero ke baad dikhta hai, taaki cards na dhake */
+new IntersectionObserver(([e]) => $('float').style.display = e.isIntersecting?'none':'inline-block',{threshold:.2}).observe($('hero'));
+
+paint(); play();
+</script>
+</body>
+</html>

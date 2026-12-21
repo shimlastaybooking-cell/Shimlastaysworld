@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Photo Admin</title>
+<style>
+:root{color-scheme:dark}
+body{font-family:sans-serif;background:#0c0e11;color:#fff;max-width:420px;margin:auto;padding:20px}
+input,select,button{width:100%;box-sizing:border-box;margin:6px 0 14px;padding:12px;border-radius:10px;border:1px solid #444;background:#181b20;color:#fff;font-size:16px}
+button{background:#f0b23e;color:#14100a;font-weight:700;border:0}
+button:disabled{opacity:.5}
+img{max-width:100%;border-radius:10px}
+</style>
+</head>
+<body>
+<h2>Photo badlo</h2>
+<label>GitHub username<input id="owner" autocapitalize="off"></label>
+<label>Repository name<input id="repo" autocapitalize="off"></label>
+<label>GitHub token (kisi ko mat dena)<input id="token" type="password"></label>
+<label>Kaunsi photo<select id="slot"></select></label>
+<label>Gallery se chuno<input id="file" type="file" accept="image/*"></label>
+<img id="preview" alt="">
+<button id="save">Upload karo</button>
+<p id="msg" role="status"></p>
+<button id="forget" style="background:#333;color:#fff">Is phone se token hatao</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const names = ['mall-road','the-ridge','jakhoo','toy-train','green-valley','snowfall','advance-study','shimla-night','sankat-mochan','sunset-view','room-couple','room-mountain','room-family','tour-local','tour-kufri','tour-manali','cab-sedan','cab-suv','cab-tempo'];
+$('slot').innerHTML = names.map(n => `<option>${n}</option>`).join('');
+['owner','repo','token'].forEach(k => { try { $(k).value = localStorage.getItem('adm_'+k) || ''; } catch(e){} });
+$('forget').onclick = () => { try { localStorage.removeItem('adm_token'); } catch(e){} $('token').value=''; $('msg').textContent='Token hata diya.'; };
+
+let data = '';
+$('file').onchange = async () => {
+  data = ''; $('preview').removeAttribute('src');
+  const f = $('file').files[0];
+  if(!f) return;
+  try {
+    const img = await createImageBitmap(f);
+    const s = Math.min(1, 1600/Math.max(img.width,img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width*s; c.height = img.height*s;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const url = c.toDataURL('image/jpeg',.8);
+    $('preview').src = url; data = url.split(',')[1];
+    $('msg').textContent = '';
+  } catch(e){ $('msg').textContent = 'Ye photo khul nahi rahi. JPG ya PNG chuno.'; }
+};
+
+$('save').onclick = async () => {
+  const [o,r,t] = ['owner','repo','token'].map(k => $(k).value.trim());
+  if(!o || !r || !t || !data){ $('msg').textContent = 'Sab bharo aur photo chuno.'; return; }
+  $('save').disabled = true; $('msg').textContent = 'Upload ho raha hai...';
+  const path = `images/${$('slot').value}.jpg`;
+  const api = `https://api.github.com/repos/${o}/${r}/contents/${path}`;
+  const headers = { Authorization:'Bearer '+t, Accept:'application/vnd.github+json' };
+  try {
+    const old = await fetch(api,{headers,cache:'no-store'});
+    if(!old.ok && old.status !== 404) throw new Error(old.status);
+    const sha = old.ok ? (await old.json()).sha : undefined;
+    const res = await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'Update '+path,content:data,sha})});
+    if(!res.ok) throw new Error(res.status);
+    try { [['owner',o],['repo',r],['token',t]].forEach(([k,v]) => localStorage.setItem('adm_'+k,v)); } catch(e){}
+    $('msg').textContent = 'Ho gaya! Site pe 1-5 minute mein dikhegi.';
+  } catch(e){
+    $('msg').textContent = 'Upload nahi hua (error '+e.message+'). Username, repo aur token ki permission check karo.';
+  }
+  $('save').disabled = false;
+};
+</script>
+</body>
+</html>
